@@ -1,6 +1,16 @@
 <h1 align="center">Sala de emergencias</h1>
 <h3 align="center">Trabajo Práctico Especial 1 - Grupo 2</h3>
 
+Sistema distribuido para coordinar la atención en una guardia. Los clientes de consola permiten registrar pacientes en espera, administrar los recursos de la guardia, coordinar la atención médica y consultar su estado. El módulo compartido define los mensajes y servicios que usan los clientes para comunicarse con el servidor.
+
+```mermaid
+flowchart TD
+    Clientes["Clientes de consola"] -->|gRPC| Servicios["Servicios de la guardia"]
+    API["Contratos Protobuf en api/"] -.-> Clientes
+    API -.-> Servicios
+    Servicios --> Estado["Sala de espera y atención de pacientes"]
+```
+
 # Requisitos
 
 * Java 21
